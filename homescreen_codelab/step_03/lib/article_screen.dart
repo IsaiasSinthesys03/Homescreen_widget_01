@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:home_widget/home_widget.dart';
+import 'home_screen.dart';
 import 'news_data.dart';
 
 class ArticleScreen extends StatefulWidget {
@@ -12,22 +13,27 @@ class ArticleScreen extends StatefulWidget {
 }
 
 class _ArticleScreenState extends State<ArticleScreen> {
+  final _globalKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.article.title),
-        titleTextStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.bold,
-          color: Colors.black,
-        ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Updating home screen widget...')),
+        onPressed: () async {
+          // CORRECCIÓN: Se eliminó el parámetro 'fileName'
+          await HomeWidget.renderFlutterWidget(
+            const LineChart(),
+            key: 'filename', // La clave para guardar la ruta de la imagen
           );
+
+          updateHeadline(widget.article);
+
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Widget actualizado con el gráfico.'),
+          ));
         },
         label: const Text('Update Homescreen'),
       ),
@@ -39,9 +45,10 @@ class _ArticleScreenState extends State<ArticleScreen> {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 20.0),
-          Text(widget.article.articleText!),
-          const SizedBox(height: 20.0),
-          const Center(child: LineChart()),
+          Center(
+            key: _globalKey,
+            child: const LineChart(),
+          ),
           const SizedBox(height: 20.0),
           Text(widget.article.articleText!),
         ],
@@ -50,6 +57,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
   }
 }
 
+// TU CÓDIGO DEL GRÁFICO (se mantiene tu versión más detallada)
 class LineChart extends StatelessWidget {
   const LineChart({super.key});
 

@@ -45,3 +45,9 @@ android {
 flutter {
     source = "../.."
 }
+
+// =========== BLOQUE AÑADIDO EMPIEZA AQUÍ ===========
+dependencies {
+    implementation("com.google.android.material:material:1.10.0")
+}
+// =========== BLOQUE AÑADIDO TERMINA AQUÍ ===========
